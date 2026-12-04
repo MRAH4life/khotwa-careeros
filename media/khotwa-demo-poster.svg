@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#f5f2eb"/>
+<rect x="40" y="28" width="42" height="42" rx="13" fill="#196c54"/>
+<text x="61" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#fffefa">K</text>
+<text x="96" y="47" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#1c302c">KHOTWA</text>
+<text x="96" y="64" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#196c54">CAREEROS</text>
+<g font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+<circle cx="756" cy="55" r="13" fill="#d7f26c" stroke="#196c54" stroke-width="2"/><text x="756" y="60" fill="#196c54">1</text>
+<path d="M770 55h31" stroke="#196c54" stroke-width="3"/>
+<circle cx="814" cy="55" r="13" fill="#fffefa" stroke="#dce3da" stroke-width="2"/><text x="814" y="60" fill="#1c302c">2</text>
+<path d="M828 55h31" stroke="#dce3da" stroke-width="3"/>
+<circle cx="872" cy="55" r="13" fill="#fffefa" stroke="#dce3da" stroke-width="2"/><text x="872" y="60" fill="#1c302c">3</text>
+</g>
+<rect x="40" y="104" width="880" height="390" rx="26" fill="#fffefa" stroke="#dce3da" stroke-width="2"/>
+<circle cx="76" cy="133" r="6" fill="#f1c7a6"/><circle cx="98" cy="133" r="6" fill="#d7f26c"/><circle cx="120" cy="133" r="6" fill="#196c54"/>
+<rect x="90" y="178" width="310" height="239" rx="20" fill="#fffefa" stroke="#196c54" stroke-width="3"/>
+<rect x="110" y="198" width="270" height="48" rx="12" fill="#e8f0e8"/>
+<text x="128" y="230" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#196c54">01</text>
+<rect x="114" y="272" width="262" height="60" rx="13" fill="#f5f2eb"/>
+<path d="M128 285h185m-185 14h148" stroke="#82918a" stroke-width="4" stroke-linecap="round"/>
+<rect x="114" y="354" width="85" height="28" rx="14" fill="#d7f26c"/>
+<rect x="204" y="354" width="160" height="28" rx="14" fill="#e8f0e8"/>
+<rect x="256" y="432" width="122" height="34" rx="15" fill="#196c54"/>
+<circle cx="278" cy="449" r="8" fill="#d7f26c"/><path d="M311 449h48" stroke="#fffefa" stroke-width="3" stroke-linecap="round"/>
+<rect x="40" y="510" width="880" height="8" rx="4" fill="#dce3da"/>
+<rect x="40" y="510" width="128" height="8" rx="4" fill="#196c54"/>
+</svg>
