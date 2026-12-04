@@ -1,0 +1,2 @@
+[functions.generate-application-kit]
+verify_jwt = true
