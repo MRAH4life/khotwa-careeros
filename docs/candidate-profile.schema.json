@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:careeros:schema:candidate-profile:1.0.0",
+  "title": "CareerOS Candidate Profile",
+  "description": "A privacy-conscious, multilingual profile used to personalize career guidance. Candidate-provided facts only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_updated_at",
+    "preferred_language",
+    "career_direction",
+    "education",
+    "experience",
+    "projects",
+    "skills",
+    "languages",
+    "constraints",
+    "preferences",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "profile_updated_at": { "type": "string", "format": "date-time" },
+    "preferred_language": { "$ref": "#/$defs/language" },
+    "personal": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional identifying details. Do not include in prompts or external applications unless the candidate specifically approves.",
+      "properties": {
+        "display_name": { "type": "string", "maxLength": 120 },
+        "legal_name": { "type": "string", "maxLength": 160, "writeOnly": true },
+        "email": { "type": "string", "format": "email", "writeOnly": true },
+        "phone": { "type": "string", "maxLength": 40, "writeOnly": true },
+        "current_city": { "type": "string", "maxLength": 120 },
+        "country_code": { "$ref": "#/$defs/countryCode" },
+        "portfolio_url": { "type": "string", "format": "uri", "maxLength": 500 },
+        "linkedin_url": { "type": "string", "format": "uri", "maxLength": 500 }
+      }
+    },
+    "career_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_roles", "target_markets", "seniority"],
+      "properties": {
+        "target_roles": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 120 }, "maxItems": 12 },
+        "target_role_families": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "maxItems": 12 },
+        "target_sectors": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "maxItems": 12 },
+        "target_markets": { "type": "array", "items": { "$ref": "#/$defs/countryCode" }, "maxItems": 20 },
+        "target_locations": { "type": "array", "items": { "type": "string", "maxLength": 120 }, "maxItems": 30 },
+        "work_modes": { "type": "array", "items": { "enum": ["onsite", "hybrid", "remote", "flexible", "unknown"] }, "uniqueItems": true },
+        "seniority": { "enum": ["student", "graduate", "intern", "entry_level", "junior", "mid_level", "senior", "career_change", "unspecified"] },
+        "opportunity_types": { "type": "array", "items": { "enum": ["internship", "full_time", "part_time", "contract", "apprenticeship", "research", "project", "speculative"] }, "uniqueItems": true },
+        "relocation_interest": { "enum": ["yes", "no", "maybe", "unspecified"] }
+      }
+    },
+    "education": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "field", "status"],
+        "properties": {
+          "level": { "type": "string", "maxLength": 100 },
+          "field": { "type": "string", "maxLength": 160 },
+          "institution": { "type": "string", "maxLength": 200 },
+          "country_code": { "$ref": "#/$defs/countryCode" },
+          "start_date": { "type": "string", "format": "date" },
+          "end_date": { "type": "string", "format": "date" },
+          "status": { "enum": ["in_progress", "completed", "paused", "not_completed", "unspecified"] },
+          "grade_or_honors": { "type": "string", "maxLength": 120 },
+          "description": { "type": "string", "maxLength": 1200 }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "$ref": "#/$defs/experienceItem" }
+    },
+    "projects": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+          "role": { "type": "string", "maxLength": 120 },
+          "tools_or_methods": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "maxItems": 30 },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" }, "maxItems": 20 },
+          "url": { "type": "string", "format": "uri", "maxLength": 500 }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "confidence"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "category": { "enum": ["technical", "communication", "analytical", "leadership", "industry", "other"] },
+          "proficiency": { "enum": ["awareness", "basic", "working", "strong", "expert", "unspecified"] },
+          "confidence": { "enum": ["candidate_asserted", "evidence_supported", "unverified"] },
+          "evidence_refs": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "maxItems": 30 },
+          "notes": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "proficiency"],
+        "properties": {
+          "language": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "proficiency": { "enum": ["native", "c2", "c1", "b2", "b1", "a2", "a1", "unspecified"] },
+          "variant": { "type": "string", "maxLength": 60, "description": "For example: Darija, Modern Standard Arabic, British English." }
+        }
+      }
+    },
+    "credentials": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+          "issuer": { "type": "string", "maxLength": 180 },
+          "status": { "enum": ["completed", "in_progress", "expired", "planned", "unverified"] },
+          "issue_date": { "type": "string", "format": "date" },
+          "expiry_date": { "type": "string", "format": "date" },
+          "credential_url": { "type": "string", "format": "uri", "maxLength": 500 }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["work_authorization", "paid_work_preference"],
+      "properties": {
+        "work_authorization": { "type": "array", "items": { "$ref": "#/$defs/countryCode" }, "maxItems": 40, "description": "Countries where the candidate says they are authorized to work; never infer from nationality or residence." },
+        "sponsorship_needed": { "type": "string", "enum": ["yes", "no", "unknown", "unspecified"] },
+        "compensation_expectations": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["currency", "period"],
+            "properties": {
+              "market": { "$ref": "#/$defs/countryCode" },
+              "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+              "minimum": { "type": "number", "minimum": 0 },
+              "period": { "enum": ["hour", "month", "year", "project", "unspecified"] }
+            }
+          }
+        },
+        "paid_work_preference": { "enum": ["paid_only", "unpaid_acceptable", "unspecified"] },
+        "availability_date": { "type": "string", "format": "date" },
+        "weekly_hours_min": { "type": "number", "minimum": 0, "maximum": 168 },
+        "weekly_hours_max": { "type": "number", "minimum": 0, "maximum": 168 },
+        "other_constraints": { "type": "array", "items": { "type": "string", "maxLength": 300 }, "maxItems": 30 }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_language", "tone", "message_length"],
+      "properties": {
+        "output_language": { "$ref": "#/$defs/language" },
+        "tone": { "enum": ["warm_professional", "formal", "direct", "friendly", "humorous_light", "candidate_defined"] },
+        "tone_notes": { "type": "string", "maxLength": 500 },
+        "message_length": { "enum": ["very_short", "short", "standard", "detailed"] },
+        "pronouns_or_address": { "type": "string", "maxLength": 80 },
+        "cv_format": { "enum": ["ats_simple", "visual", "both", "unspecified"] }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Metadata only. Do not embed CV contents or local file paths in the profile. Ask before uploading or sharing a file.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "kind", "language"],
+        "properties": {
+          "asset_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "kind": { "enum": ["cv", "cover_letter", "portfolio", "certificate", "other"] },
+          "language": { "$ref": "#/$defs/language" },
+          "label": { "type": "string", "maxLength": 160 },
+          "verified_by_candidate": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["storage_mode", "external_sharing", "external_actions_require_approval"],
+      "properties": {
+        "storage_mode": { "enum": ["session_only", "local_device", "account_storage"] },
+        "external_sharing": { "enum": ["never_by_default", "candidate_approved_per_use"] },
+        "external_actions_require_approval": { "const": true },
+        "last_reviewed_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "$defs": {
+    "language": { "enum": ["ar", "fr", "en"] },
+    "countryCode": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "action"],
+      "properties": {
+        "context": { "type": "string", "maxLength": 1000 },
+        "task": { "type": "string", "maxLength": 1000 },
+        "action": { "type": "string", "maxLength": 1500 },
+        "result": { "type": "string", "maxLength": 1000 },
+        "metric": { "type": "string", "maxLength": 200, "description": "Candidate-provided measurable result, if known. Do not estimate." },
+        "evidence_source": { "enum": ["candidate_statement", "document", "public_link", "other", "not_provided"] },
+        "verified": { "type": "boolean", "default": false }
+      }
+    },
+    "experienceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "type", "description"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "organization": { "type": "string", "maxLength": 200 },
+        "type": { "enum": ["employment", "internship", "volunteering", "freelance", "research", "student_activity", "other"] },
+        "location": { "type": "string", "maxLength": 120 },
+        "start_date": { "type": "string", "format": "date" },
+        "end_date": { "type": "string", "format": "date" },
+        "current": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" }, "maxItems": 30 }
+      }
+    }
+  }
+}

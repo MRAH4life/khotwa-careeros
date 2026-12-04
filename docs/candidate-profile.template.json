@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "profile_updated_at": "2026-12-03T00:00:00Z",
+  "preferred_language": "fr",
+  "personal": {},
+  "career_direction": {
+    "target_roles": [],
+    "target_role_families": [],
+    "target_sectors": [],
+    "target_markets": [],
+    "target_locations": [],
+    "work_modes": [],
+    "seniority": "unspecified",
+    "opportunity_types": [],
+    "relocation_interest": "unspecified"
+  },
+  "education": [],
+  "experience": [],
+  "projects": [],
+  "skills": [],
+  "languages": [],
+  "credentials": [],
+  "constraints": {
+    "work_authorization": [],
+    "sponsorship_needed": "unspecified",
+    "compensation_expectations": [],
+    "paid_work_preference": "unspecified"
+  },
+  "preferences": {
+    "output_language": "fr",
+    "tone": "warm_professional",
+    "message_length": "short",
+    "cv_format": "ats_simple"
+  },
+  "assets": [],
+  "privacy": {
+    "storage_mode": "session_only",
+    "external_sharing": "never_by_default",
+    "external_actions_require_approval": true
+  }
+}
