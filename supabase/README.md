@@ -21,13 +21,13 @@ The website now contains passwordless email sign-in, a session-only browser sess
    - `OPENAI_MODEL` — model name enabled for the provider account
    - `ALLOWED_ORIGINS=https://houssammrah2-cell.github.io`
    - `AI_DAILY_LIMIT=10` (optional; defaults to 10)
-   The function also needs the project's server-side Supabase URL, public API key, and secret/service-role key at runtime. Keep the secret/service-role key server-side only. The function accepts standard Supabase environment variable names and the newer publishable/secret names.
+   The function reads Supabase's built-in project URL and API key maps, preferring the new publishable and secret key maps; it falls back to the legacy anon and service-role variables when needed. Secret keys are used only in the Edge Function.
 6. Push the two public config files and deploy the static Pages site. Then confirm email delivery, the configured redirect, migration, function deployment, and provider billing/limits in the Supabase and provider dashboards.
 
 ## Security and data handling
 
 - The browser config may contain only the project URL and publishable/anon key. Never add `OPENAI_API_KEY`, a Supabase secret key, or a service-role key there.
 - Sign-in tokens are kept in the browser tab's `sessionStorage`; Supabase handles the email-link return flow.
-- The Edge Function validates the user session, applies a per-user daily quota, calls the provider with `store: false`, checks evidence references, and does not persist job description or candidate text in the quota table.
+- The Edge Function validates the user session, applies a per-user daily quota, calls the provider with `store: false`, checks evidence references, and does not persist job description or candidate text in the quota table. A new Supabase secret key is sent in the `apikey` header without treating it as a JWT.
 - The function's `verify_jwt` gateway setting stays enabled. CORS defaults to the GitHub Pages origin; configure `ALLOWED_ORIGINS` if the site domain changes.
 - Do not enable this for paid customers until email delivery, quota enforcement, data handling, and generated drafts have been reviewed with real pilot examples.

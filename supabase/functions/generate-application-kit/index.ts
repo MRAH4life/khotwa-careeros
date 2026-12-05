@@ -32,6 +32,16 @@ function isObject(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function defaultApiKey(name: string): string | undefined {
+  try {
+    const value: unknown = JSON.parse(Deno.env.get(name) ?? "{}");
+    if (isObject(value) && typeof value.default === "string") return value.default;
+  } catch {
+    // Ignore absent or invalid key maps and let the compatibility fallbacks run.
+  }
+  return undefined;
+}
+
 function asText(value: unknown, max: number): string {
   if (typeof value !== "string") return "";
   const text = value.trim();
@@ -198,8 +208,10 @@ Deno.serve(async (request) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const publishableKey = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ??
+    defaultApiKey("SUPABASE_PUBLISHABLE_KEYS") ??
     Deno.env.get("SUPABASE_ANON_KEY");
   const serviceKey = Deno.env.get("SUPABASE_SECRET_KEY") ??
+    defaultApiKey("SUPABASE_SECRET_KEYS") ??
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const openAiKey = Deno.env.get("OPENAI_API_KEY");
   const model = Deno.env.get("OPENAI_MODEL");
@@ -257,7 +269,9 @@ Deno.serve(async (request) => {
         method: "POST",
         headers: {
           apikey: serviceKey,
-          Authorization: "Bearer " + serviceKey,
+          ...(serviceKey.startsWith("sb_secret_")
+            ? {}
+            : { Authorization: "Bearer " + serviceKey }),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ p_user_id: user.id, p_daily_limit: dailyLimit }),
