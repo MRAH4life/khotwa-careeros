@@ -1,33 +1,17 @@
-# Supabase backend
+# Khotwa CareerOS
 
-**Status: frontend integration is committed. AI generation remains inactive until a Supabase project and provider credentials are configured and the Edge Function is deployed.**
+A buildless multilingual career-preparation prototype for young graduates in Morocco.
 
-The website now contains passwordless email sign-in, a session-only browser session, and a call to the authenticated `generate-application-kit` Edge Function. The feature requires an actual job description (80+ characters) and one candidate-provided example. Those fields are sent only after the candidate asks to generate a kit. The output is a draft that must be reviewed.
+## Project files
 
-## Configure the project
+- `src/index.html` is the editable application source.
+- `dist/index.html` and `dist/media/` are the GitHub Pages output.
+- `media/` contains the walkthrough video, poster, and caption tracks.
+- `docs/` contains the candidate profile schema, product architecture, pilot test plan, and MVP/API contract.
+- `supabase/` contains the backend scaffold and setup guide for an evidence-grounded application kit.
 
-1. Create a Supabase project.
-2. In Supabase Authentication → URL Configuration, set the Site URL and add this exact redirect URL:
-   `https://houssammrah2-cell.github.io/khotwa-careeros/`
-   Supabase passwordless sign-in only redirects to allowed URLs.
-3. Copy the Supabase Project URL and publishable key into both `src/config.js` and `dist/config.js`: `supabaseUrl` and `supabasePublishableKey`. These are browser-visible public settings. An anon key is accepted in the publishable-key field if that is what the project dashboard provides.
-4. Apply the quota migration and deploy the function:
-   - `supabase login`
-   - `supabase link --project-ref YOUR_PROJECT_REF`
-   - `supabase db push`
-   - `supabase functions deploy generate-application-kit`
-5. In Supabase Edge Functions → Secrets, set:
-   - `OPENAI_API_KEY` — provider secret; never put it in the repository or browser config
-   - `OPENAI_MODEL` — model name enabled for the provider account
-   - `ALLOWED_ORIGINS=https://houssammrah2-cell.github.io`
-   - `AI_DAILY_LIMIT=10` (optional; defaults to 10)
-   The function also needs the project's server-side Supabase URL, public API key, and secret/service-role key at runtime. Keep the secret/service-role key server-side only. The function accepts standard Supabase environment variable names and the newer publishable/secret names.
-6. Push the two public config files and deploy the static Pages site. Then confirm email delivery, the configured redirect, migration, function deployment, and provider billing/limits in the Supabase and provider dashboards.
+## Current status
 
-## Security and data handling
+The public site is hosted as a static GitHub Pages site. The tracker saves to browser local storage. The website now includes passwordless email sign-in and a caller for the authenticated AI generation function, but AI is not live until a Supabase project is configured, the function and quota migration are deployed, provider secrets are set, and the public project URL/key are added to `src/config.js` and `dist/config.js`.
 
-- The browser config may contain only the project URL and publishable/anon key. Never add `OPENAI_API_KEY`, a Supabase secret key, or a service-role key there.
-- Sign-in tokens are kept in the browser tab's `sessionStorage`; Supabase handles the email-link return flow.
-- The Edge Function validates the user session, applies a per-user daily quota, calls the provider with `store: false`, checks evidence references, and does not persist job description or candidate text in the quota table.
-- The function's `verify_jwt` gateway setting stays enabled. CORS defaults to the GitHub Pages origin; configure `ALLOWED_ORIGINS` if the site domain changes.
-- Do not enable this for paid customers until email delivery, quota enforcement, data handling, and generated drafts have been reviewed with real pilot examples.
+Only the Supabase project URL and publishable/anon key belong in browser config. Never place the OpenAI API key, Supabase secret key, or service-role key in the website or repository. See [the backend setup guide](supabase/README.md). Checkout is not implemented.
