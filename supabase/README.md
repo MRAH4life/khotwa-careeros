@@ -18,7 +18,7 @@ The website now contains passwordless email sign-in, a session-only browser sess
    - `supabase functions deploy generate-application-kit`
 5. In Supabase Edge Functions → Secrets, set:
    - `OPENAI_API_KEY` — provider secret; never put it in the repository or browser config
-   - `OPENAI_MODEL` — model name enabled for the provider account
+   - `OPENAI_MODEL=gpt-5.6-luna` — a cost-sensitive Responses API model with Structured Outputs support; if your API organization cannot access it, choose another Responses API model with Structured Outputs
    - `ALLOWED_ORIGINS=https://houssammrah2-cell.github.io`
    - `AI_DAILY_LIMIT=10` (optional; defaults to 10)
    The function reads Supabase's built-in project URL and API key maps, preferring the new publishable and secret key maps; it falls back to the legacy anon and service-role variables when needed. Secret keys are used only in the Edge Function.
