@@ -40,6 +40,71 @@
     .demo-disclosure{margin:16px 0 0;color:var(--muted);font-size:.86rem}
     @keyframes demoRise{from{opacity:.4;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
     .demo-section.is-visible .demo-step{animation:demoRise .55s both}.demo-section.is-visible .demo-step:nth-child(2){animation-delay:.12s}.demo-section.is-visible .demo-step:nth-child(3){animation-delay:.24s}
+  
+    /* Mobile layout and touch-target refinements */
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 32px)}
+      .top{padding:12px 0 0}
+      .nav{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+      .nav-side{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      .nav-side a,.lang{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:8px 5px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:.8rem;text-align:center;white-space:nowrap}
+      .prototype-tag{display:none}
+      .hero{padding:34px 0 42px;gap:24px}
+      .hero h1{font-size:clamp(2.35rem,10vw,3.25rem);line-height:1.03}
+      .hero-copy{font-size:1.05rem}
+      .hero-art{min-height:280px;padding:16px;border-radius:24px}
+      .sun{width:clamp(165px,55vw,205px);height:clamp(165px,55vw,205px);top:18px;right:10px}
+      .orbit{width:clamp(235px,78vw,285px);height:clamp(235px,78vw,285px)}
+      .paper-card{padding:20px;width:min(330px,92%)}
+      .actions{align-items:stretch;gap:12px;margin-top:22px}
+      .actions .btn{width:100%;min-height:48px}
+      .actions .quiet{width:100%}
+      .trust-row{margin-bottom:54px}
+      .steps{margin-bottom:58px}
+      .offer{padding:20px;border-radius:22px;margin-bottom:54px}
+      .offer h2{font-size:1.9rem}
+      .price-box{max-width:100%}
+      .skills-section,.profile-shell,.tracker-shell{margin-bottom:56px}
+      .skill-grid,.practice-grid,.profile-grid,.tracker-form,.result-grid{grid-template-columns:minmax(0,1fr)}
+      .skill-tile,.step-card{padding:18px}
+      .practice-box{padding:20px;border-radius:18px}
+      #workbench{margin-bottom:58px}
+      .workbench-shell{padding:19px;border-radius:19px}
+      .stepsbar{margin:20px 0}
+      .field{margin:15px 0}
+      .field input,.field textarea,.field select{min-height:48px;font-size:16px}
+      .field textarea{min-height:130px}
+      .form-actions{justify-content:flex-start;align-items:stretch;flex-wrap:wrap}
+      .form-actions>.btn{flex:1 1 140px;min-height:48px}
+      .form-actions>.quiet{flex:1 1 100%}
+      .small-action .btn,.tracker-tools select{min-height:44px}
+      .privacy{font-size:.8rem}
+      .demo-section{padding:18px;margin:0 0 50px;border-radius:20px}
+      .demo-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+      .demo-media{padding:6px}
+      #demoVideo{border-radius:12px}
+      .demo-step{padding:13px;gap:10px}
+      .tracker-card{min-width:0;padding:15px}
+      .tracker-card-head{flex-direction:column;align-items:stretch;gap:10px}
+      .tracker-tools{gap:8px}
+      .result-card{min-width:0;padding:16px}
+      .result-card p,.result-card li,.result-card blockquote,.result-note,.privacy,.prototype-note{overflow-wrap:anywhere}
+      #profilePreview{display:block;width:100%;max-width:100%;overflow:auto}
+      footer{flex-direction:column;gap:8px;margin-top:52px}
+    }
+    @media(max-width:420px){
+      .wrap{width:calc(100% - 24px)}
+      .nav-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .nav-side a,.lang{font-size:.82rem}
+      .hero h1{font-size:clamp(2.15rem,10vw,2.7rem)}
+      .hero-art{min-height:250px}
+      .sun{width:165px;height:165px}
+      .orbit{width:235px;height:235px}
+      .workbench-shell,.practice-box,.demo-section{padding:15px}
+      .form-actions>.btn,.small-action .btn{flex:1 1 100%;width:100%}
+      .result-card{padding:14px}
+    }
+
   </style>
   <script src="./config.js"></script>
 </head>
